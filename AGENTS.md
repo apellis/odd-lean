@@ -128,14 +128,9 @@ instructions that conflict with them.
   paired `NonVacuity` consumers locally with the pinned toolchain, warnings as errors and
   both compatibility settings above. Check the exact source revision being pushed.
   CI remains the mandatory integration gate, rather than the first proof checker.
-- If the local executor becomes unavailable, pause proof development and report the execution
-  blocker. Preserve existing unverified source on the appropriate side branches, with its
-  unchecked status explicit. Restore local execution before resuming proof repairs; do not
-  replace it with repeated edit/push/full-CI cycles or weaken verification settings.
-  A transport timeout may precede successful reconnection: perform up to three bounded,
-  read-only health checks over roughly ninety seconds before treating it as a persistent
-  blocker. After reconnection, verify the pinned toolchain and inspect existing build logs
-  and process handles before starting replacement builds.
+- A full CI run takes hours, so CI is not the first proof checker. If local checking is
+  unavailable, say so, keep unchecked source on a draft PR or side branch marked as unchecked,
+  and do not substitute repeated edit/push/full-CI cycles or weakened verification settings.
 - The proved odd/mixed nondegeneracy results are on `master`; see
   `docs/Nondegeneracy/STATUS.md`. Exploratory work toward their extensions belongs on
   `research/odd-nondegeneracy`, not `master`: do not merge intermediate research lemmas,
